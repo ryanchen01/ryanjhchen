@@ -1,0 +1,12 @@
+[Unit]
+Description=VoxaView complimentary access
+After=network.target
+
+[Service]
+DynamicUser=yes
+EnvironmentFile=/etc/voxaview-access.env
+ExecStart=/usr/bin/node /opt/voxaview/access.mjs
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
