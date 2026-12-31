@@ -6,7 +6,7 @@ const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "Ryan Chen", template: "%s | Ryan Chen" },
-  description: "I'm a medical imaging algorithms engineer making games and apps for fun.",
+  description: "I'm engineer in nuclear medicine making games and apps for fun.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -11,7 +11,7 @@ export default function Home() {
       <header className="mb-16 sm:mb-20">
         <h1 className="text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">Ryan Chen</h1>
         <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          I&apos;m a medical imaging algorithms engineer making games and apps for fun.
+          I&apos;m an engineer in nuclear medicine making games and apps for fun.
         </p>
       </header>
       <section aria-labelledby="apps-heading">
