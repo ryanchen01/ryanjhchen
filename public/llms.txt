@@ -1,0 +1,40 @@
+# Ryan Chen
+
+> Personal website of Ryan Chen, an engineer in nuclear medicine who builds mobile games, scientific imaging apps, and open-source software.
+
+- Website: https://ryanjhchen.com/
+- GitHub: https://github.com/ryanchen01
+- Support & Contact: https://ryanjhchen.com/support/ (dev@ryanjhchen.com)
+- Sitemap: https://ryanjhchen.com/sitemap.xml
+
+## Apps
+
+### Ten & Twin
+- Platforms: iPhone & iPad (iOS, iPadOS)
+- Category: Number puzzle game
+- Summary: A number puzzle game where players match equal numbers or pairs that add up to 10 to clear the board. Works offline with no account required; saves progress locally on-device and offers optional non-personalized rewarded ads via Google AdMob for extra hints.
+- Section URL: https://ryanjhchen.com/#app-ten-and-twins
+- Privacy Policy: https://ryanjhchen.com/ten-and-twins/privacy/
+
+### VoxaView
+- Platforms: iPhone, iPad & Android (iOS, iPadOS, Android)
+- Category: Scientific and medical image viewer
+- Summary: Inspect and measure scientific images on mobile devices. Supports opening DICOM, NIfTI, and raw image data, annotating regions of interest, and exporting measurements to CSV. All image processing and analysis stay local on the user's device.
+- Section URL: https://ryanjhchen.com/#app-voxaview
+- Privacy Policy: https://ryanjhchen.com/voxaview/privacy/
+
+## Projects
+
+### ImageCXX
+- Repository: https://github.com/ryanchen01/ImageCXX
+- Primary Language: C++
+- Category: Open-source desktop scientific imaging tool
+- Summary: Open-source desktop viewer for scientific image stacks. Allows users to browse slices, plot ROI intensity across Z or time, and export measurements to CSV.
+- Section URL: https://ryanjhchen.com/#project-imagecxx
+
+## Pages
+
+- [Home](https://ryanjhchen.com/): Overview of Ryan Chen, published mobile apps (Ten & Twin, VoxaView), and open-source projects (ImageCXX).
+- [Support](https://ryanjhchen.com/support/): Contact instructions and email (dev@ryanjhchen.com) for app and game support.
+- [Ten & Twin Privacy Policy](https://ryanjhchen.com/ten-and-twins/privacy/): Local game data storage, optional Google AdMob rewarded ads, and user privacy choices.
+- [VoxaView Privacy Policy](https://ryanjhchen.com/voxaview/privacy/): Local on-device scientific image analysis, RevenueCat subscription handling, CSV exports, and local data deletion.

@@ -1,11 +1,51 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { SITE_NAME, SITE_URL, serializeJsonLd } from "@/lib/site";
+import { preventWidow } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Ten & Twin privacy policy",
-  description: "How Ten & Twin stores game progress and uses Google AdMob for optional rewarded ads, including your privacy choices.",
+  description:
+    "How Ten & Twin stores game progress and uses Google AdMob for optional rewarded ads, including your privacy choices.",
+  alternates: {
+    canonical: "/ten-and-twins/privacy/",
+  },
+  openGraph: {
+    title: `Ten & Twin privacy policy | ${SITE_NAME}`,
+    description:
+      "How Ten & Twin stores game progress and uses Google AdMob for optional rewarded ads, including your privacy choices.",
+    url: `${SITE_URL}/ten-and-twins/privacy/`,
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/ten-and-twins/privacy/#webpage`,
+      url: `${SITE_URL}/ten-and-twins/privacy/`,
+      name: `Ten & Twin privacy policy | ${SITE_NAME}`,
+      description:
+        "How Ten & Twin stores game progress and uses Google AdMob for optional rewarded ads, including your privacy choices.",
+      dateModified: "2026-10-05",
+      inLanguage: "en",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#app-ten-and-twins` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Ten & Twin privacy policy",
+          item: `${SITE_URL}/ten-and-twins/privacy/`,
+        },
+      ],
+    },
+  ],
 };
 
 const policyLinkClassName = "underline underline-offset-4 hover:text-foreground";
@@ -36,7 +76,7 @@ const sections = [
         <a href="https://developers.google.com/admob/ios/privacy/data-disclosure" className={policyLinkClassName}>
           Mobile Ads data disclosure
         </a>{" "}
-        for details.
+        for&nbsp;details.
       </>
     ),
   },
@@ -54,7 +94,7 @@ const sections = [
         <a href="https://policies.google.com/technologies/partner-sites" className={policyLinkClassName}>
           how it uses information from apps that use its services
         </a>.
-        Ads may link to other apps or websites, whose privacy policies apply when you use them.
+        Ads may link to other apps or websites, whose privacy policies apply when you use&nbsp;them.
       </>
     ),
   },
@@ -71,7 +111,7 @@ const sections = [
         you have sent me, contact{" "}
         <a href="mailto:dev@ryanjhchen.com" className={policyLinkClassName}>dev@ryanjhchen.com</a>.
         For information held by Google, use the privacy controls and contact options in Google&apos;s
-        Privacy Policy.
+        Privacy&nbsp;Policy.
       </>
     ),
   },
@@ -83,24 +123,50 @@ const sections = [
 
 export default function PrivacyPolicy() {
   return (
-    <main id="main-content" className="mx-auto w-full max-w-3xl px-6 py-12 sm:px-10 sm:py-20">
-      <Link href="/" className={cn(buttonVariants({ variant: "link" }), "mb-12 min-h-8 h-auto p-0 text-base")}>
-        <span aria-hidden="true">←</span> Ryan Chen
-      </Link>
-      <article>
+    <main
+      id="main-content"
+      aria-labelledby="policy-title"
+      className="mx-auto w-full max-w-3xl px-6 py-12 sm:px-10 sm:py-20"
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      />
+      <nav aria-label="Breadcrumb" className="mb-12">
+        <Link
+          href="/"
+          aria-label="Back to Ryan Chen home"
+          className="inline-flex min-h-8 items-center gap-1.5 text-base font-medium text-primary underline-offset-4 transition-colors hover:text-[#a5b0ff] hover:underline"
+        >
+          <span aria-hidden="true">←</span> Ryan Chen
+        </Link>
+      </nav>
+      <article aria-labelledby="policy-title">
         <header className="mb-12 border-b border-border pb-8">
-          <h1 className="text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl">Ten &amp; Twin privacy policy</h1>
+          <h1
+            id="policy-title"
+            className="text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl"
+          >
+            Ten &amp; Twin privacy policy
+          </h1>
           <p className="mt-4 text-sm text-muted-foreground">
             Effective <time dateTime="2026-10-05">October 5, 2026</time>
           </p>
         </header>
         <div className="space-y-9">
-          {sections.map((section) => (
-            <section key={section.title}>
-              <h2 className="text-lg font-semibold tracking-tight">{section.title}</h2>
-              <p className="mt-3 text-base leading-7 text-muted-foreground">{section.body}</p>
-            </section>
-          ))}
+          {sections.map((section, index) => {
+            const headingId = `policy-section-${index + 1}`;
+            return (
+              <section key={section.title} aria-labelledby={headingId}>
+                <h2 id={headingId} className="text-lg font-semibold tracking-tight">
+                  {section.title}
+                </h2>
+                <p className="mt-3 text-base leading-7 text-muted-foreground">
+                  {typeof section.body === "string" ? preventWidow(section.body) : section.body}
+                </p>
+              </section>
+            );
+          })}
         </div>
       </article>
     </main>
