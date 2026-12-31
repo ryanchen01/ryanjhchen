@@ -200,7 +200,7 @@ export default function Home() {
                     </h3>
                     <p
                       aria-label={`Available on ${app.platform}`}
-                      className="text-[14px] leading-snug text-[#737373]"
+                      className="text-[14px] leading-snug text-[#858585]"
                     >
                       {app.platform}
                     </p>
